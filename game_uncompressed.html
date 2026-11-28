@@ -860,7 +860,7 @@
 
     <script>
 
-      let html_compatibility_game_version = "v35.06"; // !WARNING! -> value to be aligned with version in SuperMasterMind.js => search "v35" for all occurrences in this file and this script
+      let html_compatibility_game_version = "v35.07"; // !WARNING! -> value to be aligned with version in SuperMasterMind.js => search "v35" for all occurrences in this file and this script
       let current_smm_compatibility_version = "not filled yet";
       let modeAlreadySelected = false;
       let lastKeyCheck = false;
@@ -1307,7 +1307,7 @@
         if (extra_debug_info == "") {
           extra_debug_info = "-";
         }
-        submitForm("***** GAME ERROR ***** (game: " + html_compatibility_game_version + ", smm: " + current_smm_compatibility_version + ", alignment for v35.06: " + (localStorage.reloadForCompatibility_v3506 ? localStorage.reloadForCompatibility_v3506 : "not done") + "): "
+        submitForm("***** GAME ERROR ***** (game: " + html_compatibility_game_version + ", smm: " + current_smm_compatibility_version + ", alignment for v35.07: " + (localStorage.reloadForCompatibility_v3507 ? localStorage.reloadForCompatibility_v3507 : "not done") + "): "
                    + (github_unicorn_error ? "github unicorn error - " : "") + (github_html_error ? "github html error - " : "") + (github_load_error ? "github load error - " : "")
                    + err_str + " in " + userInfoStr + " (start time:" + pageLoadStartTime + "/error time:" + new Date() + ")"
                    + " / debug: " + nbGamesPlayed + "|" + nbGamesPlayedAndWon
@@ -3635,6 +3635,38 @@
           endOfGameAnimFrameId = requestAnimationFrame(animate);
         }
       }
+
+      // ****************
+      // Load custom font
+      // ****************
+
+      let loadCustomFontDone = false;
+      async function loadCustomFont(timeoutMs) {
+        try {
+          const face = new FontFace(
+            "DejaVuSansBold",
+            'url("./font/dejavu-sans-latin-700-normal.woff2") format("woff2")',
+            // 'url("https://cdn.jsdelivr.net/npm/@fontsource/dejavu-sans/files/dejavu-sans-latin-700-normal.woff2") format("woff2")',
+            { weight: "700", style: "normal" }
+          );
+
+          const timeout = new Promise((_, reject) =>
+            setTimeout(() => reject(new Error("font load timeout")), timeoutMs)
+          );
+
+          const loaded = await Promise.race([face.load(), timeout]);
+          document.fonts.add(loaded);
+          console.log("(DejaVuSansBold font loaded)");
+          loadCustomFontDone = true;
+        } catch (err) {
+          console.log("DejaVuSansBold font loading failed: " + err);
+          
+        }
+      }
+
+      // Load custom font in parallel of below scripts (this loading is not mandatory for the game to work)
+      loadCustomFont(120000);
+      setTimeout("if (!loadCustomFontDone) {loadCustomFont(120000);}", 121000); // retry if needed
 
       // *********************************************
       // Load GameSolver and Super Master Mind scripts

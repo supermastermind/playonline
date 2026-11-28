@@ -677,7 +677,7 @@ document.write("<img id='img_1' style='display:none;' src='img/End_of_year.png'>
 </script>
 </p>
 <script>
-let html_compatibility_game_version="v35.06";
+let html_compatibility_game_version="v35.07";
 let current_smm_compatibility_version="not filled yet";
 let modeAlreadySelected=false;
 let lastKeyCheck=false;
@@ -1030,7 +1030,7 @@ extra_debug_info=extra_debug_info.trim();
 if(extra_debug_info==""){
 extra_debug_info="-";
 }
-submitForm("***** GAME ERROR ***** (game: "+html_compatibility_game_version+", smm: "+current_smm_compatibility_version+", alignment for v35.06: "+(localStorage.reloadForCompatibility_v3506 ? localStorage.reloadForCompatibility_v3506 : "not done")+"): "
+submitForm("***** GAME ERROR ***** (game: "+html_compatibility_game_version+", smm: "+current_smm_compatibility_version+", alignment for v35.07: "+(localStorage.reloadForCompatibility_v3507 ? localStorage.reloadForCompatibility_v3507 : "not done")+"): "
 +(github_unicorn_error ? "github unicorn error-" : "")+(github_html_error ? "github html error-" : "")+(github_load_error ? "github load error-" : "")
 +err_str+" in "+userInfoStr+" (start time:"+pageLoadStartTime+"/error time:"+new Date()+")"
 +" / debug: "+nbGamesPlayed+"|"+nbGamesPlayedAndWon
@@ -2985,6 +2985,26 @@ lastFrameTime=0;
 if(!endOfGameAnimFrameId){
 endOfGameAnimFrameId=requestAnimationFrame(animate);
 }}
+let loadCustomFontDone=false;
+async function loadCustomFont(timeoutMs){
+try{
+const face=new FontFace(
+"DejaVuSansBold",
+'url("./font/dejavu-sans-latin-700-normal.woff2") format("woff2")',
+{weight: "700", style: "normal"}
+);
+const timeout=new Promise((_, reject)=>
+setTimeout(()=> reject(new Error("font load timeout")), timeoutMs)
+);
+const loaded=await Promise.race([face.load(), timeout]);
+document.fonts.add(loaded);
+console.log("(DejaVuSansBold font loaded)");
+loadCustomFontDone=true;
+}catch (err){
+console.log("DejaVuSansBold font loading failed: "+err);
+}}
+loadCustomFont(120000);
+setTimeout("if(!loadCustomFontDone){loadCustomFont(120000);}", 121000);
 const loadSuperMasterMindScript_progressFunction=function(evt){
 debug_game_state=62;
 if(evt.loaded > 0){
