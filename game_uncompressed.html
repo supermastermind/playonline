@@ -3664,8 +3664,8 @@
       }
 
       // Load custom font in parallel of below scripts (this loading is not mandatory for the game to work)
-      loadCustomFont(120000);
-      setTimeout("if (!loadCustomFontDone) {loadCustomFont(120000);}", 121000); // retry if needed
+      loadCustomFont(90000); // 90 seconds
+      setTimeout("if (!loadCustomFontDone) {loadCustomFont(120000);}", 91000); // retry if needed
 
       // *********************************************
       // Load GameSolver and Super Master Mind scripts
