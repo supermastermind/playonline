@@ -764,7 +764,7 @@ setTimeout("dsCode=false;newGameButtonClick_delayed("+skip_transition_effect+");
 }
 else{
 let game_aborted_str="<b>Current game was aborted"
-+(localStorage.firstname ? "<hr style='height:1.75vh;padding:0;margin:0;visibility:hidden;' />You shall win 5 consecutive games<br>to have your total scores and<br>performances computed" : "")
++(localStorage.firstname ? "<hr style='height:1.75vh;padding:0;margin:0;visibility:hidden;' />You shall win 5 consecutive games<br>to have your total score and<br>performance computed" : "")
 +"<br><img alt='loading...' src='img/loading.gif' style='height:12%;'><br>"
 +(mobileMode ? "Tap" : "Click")+" to start a new game</b>";
 gameAbortedObject.innerHTML=game_aborted_str;
@@ -981,9 +981,9 @@ let display_form_str=
 "<b>Theme:</b><hr style='height:0.25vh;padding:0;margin:0;visibility:hidden;'>\
 <select id='displayModeSelect' style='font-size:1.75vh;color:black' onChange='handleDisplayModeSelectionChange()'>\
 <option value='1'"+((!modernDisplay)&&(displayVariant!=1) ? " selected" : "")+">default theme / numbers</option>\
-<option value='2'"+((!modernDisplay)&&(displayVariant==1) ? " selected" : "")+">default theme / colors only</option>\
+<option value='2'"+((!modernDisplay)&&(displayVariant==1) ? " selected" : "")+">default theme / circles</option>\
 <option value='3'"+(modernDisplay&&(displayVariant!=1) ? " selected" : "")+">light theme / numbers</option>\
-<option value='4'"+(modernDisplay&&(displayVariant==1) ? " selected" : "")+">light theme / colors only</option>\
+<option value='4'"+(modernDisplay&&(displayVariant==1) ? " selected" : "")+">light theme / circles</option>\
 </select>"+end_separator_str;
 let change_first_name_title_str="<b>Nickname:</b><hr style='height:0.25vh;padding:0;margin:0;visibility:hidden;'>";
 let change_first_name_str="";
