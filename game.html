@@ -1524,7 +1524,7 @@ handle_rsp_error_met=true;
 }
 return;
 }
-var score_display_time=5000;
+var score_display_time=5200;
 if(last_game_was_short&&(nbGamesPlayedAndWon >=2)&&localStorage.gamesok&&(Number(localStorage.gamesok) >=10)){
 score_display_time=score_display_time * 2;
 }
@@ -2860,7 +2860,7 @@ let traceObject=document.getElementById("traces_id");
 if(traceObject==null){
 throw new Error("traces_id was not found");
 }
-let animation_time=3333;
+let animation_time=3200;
 let activeParticles=[];
 let start_anim_time=0;
 let lastFrameTime=0;
