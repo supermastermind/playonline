@@ -2247,10 +2247,12 @@ htmlObjectsAlreadySet=true;
 canvas_cell.style.border=borderStr1;
 for (let i=0;i < allButtons.length;i++){
 allButtons[i].style.border=borderStr2;
+if((allButtons[i]==newGameButtonObject)&&CompressedDisplayMode){
+allButtons[i].style.fontSize="4.0vh";
 }
-for (let i=0;i < allButtons.length;i++){
+else{
 allButtons[i].style.fontSize=(CompressedDisplayMode ? "3.2vh" : "2.7vh");
-}
+}}
 for (let i=0;i < allRadioButtons.length;i++){
 allRadioButtons[i].style.fontSize=(CompressedDisplayMode ? "3.8vh" : "3.5vh");
 }
@@ -3380,12 +3382,13 @@ newGameButtonObject.value="WAIT... \u231B";
 }}
 else{
 newGameButtonObject.disabled=false;
-newGameButtonObject.className="button";
 if(CompressedDisplayMode){
 newGameButtonObject.value="+";
+newGameButtonObject.className="button maximized";
 }
 else{
 newGameButtonObject.value=newGameButtonIniName;
+newGameButtonObject.className="button";
 }}
 settingsButtonObject.disabled=false;
 settingsButtonObject.className="button";
