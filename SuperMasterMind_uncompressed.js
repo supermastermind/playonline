@@ -2069,7 +2069,7 @@ function resetGameAttributes(nbColumnsSelected) {
   gameSolverInitMsgContents = {'smm_buffer_messages': 'no', 'smm_req_type': 'INIT', 'nbColumns': nbColumns, 'nbColors': nbColors, 'nbMaxAttempts': nbMaxAttempts, 'nbMaxPossibleCodesShown': nbMaxPossibleCodesShown, 'first_session_game': first_session_game, 'beginner_mode': (!localStorage.gamesok) || (Number(localStorage.gamesok) < min_gamesok_for_firstname - 1), 'game_id': game_cnt, 'debug_mode': debug_mode};
   gameSolverConfigDbg = JSON.stringify(gameSolverInitMsgContents);
   game_id_for_gameSolverConfig = game_cnt;
-  setTimeout("postInitMessageToGameSolver(" + game_id_for_gameSolverConfig + ");", 1700); // delay number of possible codes display
+  setTimeout("postInitMessageToGameSolver(" + game_id_for_gameSolverConfig + ");", 1000); // delay number of possible codes display
 
   if (randomCodesHintToBeDisplayed) {
     setTimeout("displayRandomCodesHintIfNeeded();", 444);
@@ -5431,7 +5431,7 @@ function startGame() {
   if ((!localStorage.gamesok) || (Number(localStorage.gamesok) < min_gamesok_for_firstname)) { // recent player
     let welcome_str =
       "<div style='display:flex;justify-content:center'><table style='width:" + generalTableWidthStr + ";'><tr style='text-align:center;'><td>\
-      <img alt='welcome!' src='img/" + (android_appli ? "Welcome_android_app.png" : "Welcome_browser.png") + "' style='width:100%;margin-top:1.5vh;margin-bottom:1.0vh;'>\
+      <img alt='welcome!' src='img/" + (android_appli ? "Welcome_android_app.png" : "Welcome_browser.png") + "' style='width:100%;margin-top:1.5vh;margin-bottom:1.0vh;border-radius:1%'>\
       </td></tr></table></div>";
     try {
       modal_mode = 5;
